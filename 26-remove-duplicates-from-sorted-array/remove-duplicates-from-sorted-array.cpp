@@ -1,22 +1,27 @@
 class Solution {
 public:
     int removeDuplicates(vector<int>& nums) {
+      int low = 0;
+      int high =1;
+      int counter = 0;
+      int n = nums.size();
+      if(n == 0) return 0;
+      while(high<nums.size())
+      {
+        if(nums[low] == nums[high])
+        {
+            low++;
+            high++;
+        }
+        else{
+            counter++;
+            nums[counter] = nums[high];
+            low++;
+            high++;
+        }
+      }
+      return counter+1;
+       
 
-       map<int,int> f;
-
-for(auto it : nums)
-{
-    f[it]++;
-}
-
-int i = 0;
-
-for(auto it : f)
-{
-    nums[i] = it.first;
-    i++;
-}
-
-return f.size();
     }
 };
