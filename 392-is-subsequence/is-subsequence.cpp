@@ -1,32 +1,22 @@
 class Solution {
 public:
     bool isSubsequence(string s, string t) {
-        int i = 0;
-        int j = 0;
-
-        while(j<t.size())
+      int low = 0;
+      int l = 0;
+      int n = t.size();
+      while(l<s.size() && low<n)
+      {
+        if(s[l] == t[low])
         {
-            if(i == s.size())
-            {
-                return true;
-            }
-
-            if(s[i] == t[j])
-            {
-                i++;
-                j++;
-            }
-            else
-            {
-                j++;
-            }
+            l++;
+            low++;
         }
-
-        if(i == s.size())
-        {
-            return true;
+        else{ 
+           low++;
         }
+      }
+      return l == s.size();
 
-        return false;
+      
     }
 };
