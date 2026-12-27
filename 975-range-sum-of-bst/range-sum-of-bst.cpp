@@ -10,18 +10,27 @@
  * };
  */
 class Solution {
+    vector<int>f;
 public:
-int fun(TreeNode *root,int &sum,int low,int high)
+void fun(TreeNode * root)
 {
-    if(root == NULL) return -1;
-    if(root->val >= low && root->val<=high) sum+= root->val;
-    fun(root->left,sum,low,high);
-    fun(root->right,sum,low,high);
-
-    return sum;
+    if(root == NULL) return;
+    fun(root->left);
+    f.push_back(root->val);
+    fun(root->right);
 }
+
+
     int rangeSumBST(TreeNode* root, int low, int high) {
       int sum = 0;
-        return fun(root,sum,low,high);
+        fun(root);
+        for(int i=0;i<f.size();i++)
+        {
+            if(f[i]>=low && f[i]<=high)
+            {
+                sum+= f[i];
+            }
+        }
+        return sum;
     }
 };
