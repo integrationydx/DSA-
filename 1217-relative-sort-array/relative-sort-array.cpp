@@ -1,49 +1,39 @@
 class Solution {
 public:
     vector<int> relativeSortArray(vector<int>& arr1, vector<int>& arr2) {
-
         vector<int> f;
-        unordered_map<int, int> g;
+        vector<int> ans;
+        unordered_map<int,int> g;
 
-        // Store frequencies of arr1
-        for(int i = 0; i < arr1.size(); i++)
+        for(auto it : arr1)
         {
-            g[arr1[i]]++;
+            g[it]++;
         }
 
-        // Part 1: Add elements present in arr2
-        for(int i = 0; i < arr2.size(); i++)
+        for(auto it : arr2)
         {
-            if(g.find(arr2[i]) != g.end())
+            if(g.find(it) != g.end())
             {
-                int freq = g[arr2[i]];
-
-                for(int j = 0; j < freq; j++)
+                for(int i = 0; i < g[it]; i++)
                 {
-                    f.push_back(arr2[i]);
+                    f.push_back(it);
                 }
 
-                g.erase(arr2[i]);   // Remove from map
+                g.erase(it);
             }
         }
-
-        // Part 2: Add remaining elements
-        vector<int> temp;
 
         for(auto it : g)
         {
-            for(int j = 0; j < it.second; j++)
+            for(int i = 0; i < it.second; i++)
             {
-                temp.push_back(it.first);
+                ans.push_back(it.first);
             }
         }
 
-        sort(temp.begin(), temp.end());
+        sort(ans.begin(), ans.end());
 
-        for(int i = 0; i < temp.size(); i++)
-        {
-            f.push_back(temp[i]);
-        }
+        f.insert(f.end(), ans.begin(), ans.end());
 
         return f;
     }
