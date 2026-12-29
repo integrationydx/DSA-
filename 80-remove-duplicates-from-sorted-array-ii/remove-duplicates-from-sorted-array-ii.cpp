@@ -1,31 +1,24 @@
 class Solution {
 public:
     int removeDuplicates(vector<int>& nums) {
-        map<int,int>f;
-        vector<int>g;
-        for(int i=0;i<nums.size();i++)
+      int n = nums.size();
+      if(n<=2) return n;
+      int low = 2;
+      int high = 2;
+      int counter = 0;
+      while(high<n)
+      {
+        int c = 0;
+        if(nums[high] == nums[low-2])
         {
-            f[nums[i]]++;
+            high++;
         }
-        int count = 0;
-        for(auto it:f)
-        {
-            if(it.second<=2)
-            {
-                count+= it.second;
-                for(int i=0;i<it.second;i++)
-                {
-                    g.push_back(it.first);
-                }
-
-            }
-            else{
-                count+=2;
-                g.push_back(it.first);
-                g.push_back(it.first);
-            }
+        else{
+           swap(nums[low], nums[high]);
+                low++;
+                high++;
         }
-        nums = g;
-      return count;
+      }
+      return low;
     }
 };
