@@ -1,32 +1,48 @@
 class Solution {
 public:
     int longestSubstring(string s, int k) {
-        int maxi = 0;
         int n = s.size();
-        for(int i=0;i<s.size();i++)
+        int maxi = 0;
+
+        for(int i = 1; i <= 26; i++)
         {
-            unordered_map<int,int>f;
-            for(int j=i;j<s.size();j++)
+            map<char,int> f;
+            int low = 0;
+            int valid = 0;
+
+            for(int high = 0; high < n; high++)
             {
-               f[s[j]]++;
-               bool valid = true;
-               for(auto it:f)
-               {
-                if(it.second<k)
+                f[s[high]]++;
+
+                if(f[s[high]] == k)
                 {
-                    valid = false;
-                    break;
+                    valid++;
                 }
 
-               }
-               if(valid)
-               {
-                maxi = max(maxi,j-i+1);
-               }
+                while(f.size() > i)
+                {
+                    if(f[s[low]] == k)
+                    {
+                        valid--;
+                    }
 
+                    f[s[low]]--;
+
+                    if(f[s[low]] == 0)
+                    {
+                        f.erase(s[low]);
+                    }
+
+                    low++;
+                }
+
+                if(f.size() == valid)
+                {
+                    maxi = max(maxi, high-low+1);
+                }
             }
         }
-        return maxi;
 
+        return maxi;
     }
 };
