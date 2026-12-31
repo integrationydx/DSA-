@@ -2,27 +2,31 @@ class Solution {
 public:
     int countCompleteSubarrays(vector<int>& nums) {
         unordered_map<int,int>f;
-        int size = 0;
         int n = nums.size();
         for(auto it : nums)
         {
             f[it]++;
         }
-        size = f.size();
-
-         int counter = 0;
-        for(int i=0;i<n;i++)
+      int  n1 = f.size();
+       int low = 0;
+       int high = 0;
+        int counter = 0;
+        unordered_map<int,int>g;
+        while(high<n)
         {
-            unordered_map<int,int>g;
-            for(int j=i;j<n;j++)
+            g[nums[high]]++;
+            while(g.size() == n1)
             {
-                g[nums[j]]++;
-                if(size == g.size())
+                counter+= n - high;
+                g[nums[low]]--;
+                if(g[nums[low]] == 0)
                 {
-                    counter++;
+                    g.erase(nums[low]);
                 }
+                low++;
             }
+            high++;
         }
-      return counter;
+return counter;
     }
 };
