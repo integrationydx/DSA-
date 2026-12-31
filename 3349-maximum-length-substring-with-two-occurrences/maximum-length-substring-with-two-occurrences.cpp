@@ -2,22 +2,37 @@ class Solution {
 public:
     int maximumLengthSubstring(string s) {
         int n = s.size();
-        unordered_map<int,int>f;
-        int low = 0;
-        int high = 0;
-        int count = 0;
-        while(high<n)
+        int maxi = 0;
+
+        for(int i = 0; i < n; i++)
         {
-            f[s[high]]++;
-            while(f[s[high]]>2)
+            unordered_map<char,int> f;
+            bool found = true;
+
+            for(int j = i; j < n; j++)
             {
-                f[s[low]]--;
-                low++;
+                f[s[j]]++;
+
+                for(auto it : f)
+                {
+                    if(it.second > 2)
+                    {
+                        found = false;
+                        break;
+                    }
+                }
+
+                if(found == true)
+                {
+                    maxi = max(maxi, j-i+1);
+                }
+                else
+                {
+                    break;
+                }
             }
-            high++;
-            count = max(count,high-low);
         }
-        return count;
-        
+
+        return maxi;
     }
 };
