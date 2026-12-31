@@ -3,26 +3,36 @@ public:
     int countGoodSubstrings(string s) {
         int n = s.size();
         int count = 0;
-        for(int i=0;i<=n-3;i++)
-        {
-            unordered_map<int,int>f;
-            bool found = true;
-            for(int j=i;j<i+3;j++)
-            {
-                f[s[j]]++;
-               for(auto it:f)
-               {
-                 if(it.second>1)
-                 {
-                    found = false;
-                    break;
-                 }
-               }
-            
+        int low = 0;
+        int high = 0;
+        unordered_map<char,int> f;
 
-            }
-            if(found == true) count++;
+        if(n < 3) return 0;
+
+        while(high < 3)
+        {
+            f[s[high]]++;
+            high++;
         }
+
+        if(f.size() == 3) count++;
+
+        while(high < n)
+        {
+            f[s[high]]++;
+            f[s[low]]--;
+
+            if(f[s[low]] == 0)
+            {
+                f.erase(s[low]);
+            }
+
+            low++;
+            high++;
+
+            if(f.size() == 3) count++;
+        }
+
         return count;
     }
 };
