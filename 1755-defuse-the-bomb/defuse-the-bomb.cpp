@@ -1,66 +1,40 @@
 class Solution {
 public:
     vector<int> decrypt(vector<int>& code, int k) {
-
         int n = code.size();
+        vector<int> f;
 
         if(k == 0)
         {
             return vector<int>(n, 0);
         }
 
-        vector<int> f;
-        int sum = 0;
-
         if(k > 0)
         {
-            int low = 1;
-            int high = k;
-
-            for(int i = low; i <= high; i++)
+            for(int i = 0; i < n; i++)
             {
-                sum += code[i];
-            }
+                int sum = 0;
 
-            f.push_back(sum);
-
-            for(int i = 1; i < n; i++)
-            {
-                sum = sum
-                    - code[low % n]
-                    + code[(high + 1) % n];
-
-                low++;
-                high++;
+                for(int j = 1; j <= k; j++)
+                {
+                    sum += code[(i + j) % n];
+                }
 
                 f.push_back(sum);
             }
+            return f;
         }
-        else
+
+        for(int i = 0; i < n; i++)
         {
-            int K = abs(k);
+            int sum = 0;
 
-            int low = n - K;
-            int high = n - 1;
-
-            for(int i = low; i <= high; i++)
+            for(int j = 1; j <= abs(k); j++)
             {
-                sum += code[i];
+                sum += code[(i - j + n) % n];
             }
 
             f.push_back(sum);
-
-            for(int i = 1; i < n; i++)
-            {
-                sum = sum
-                    - code[low % n]
-                    + code[(high + 1) % n];
-
-                low++;
-                high++;
-
-                f.push_back(sum);
-            }
         }
 
         return f;
