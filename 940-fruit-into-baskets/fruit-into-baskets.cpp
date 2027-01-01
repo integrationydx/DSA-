@@ -2,24 +2,22 @@ class Solution {
 public:
     int totalFruit(vector<int>& fruits) {
        int n = fruits.size();
-        int maxlen = 0;
-        int low = 0;
-                unordered_map<int,int>f;
-
-      for(int high = 0;high<n;high++)
+       unordered_map<int,int>f;
+      int low = 0;
+      int high = 0;
+      int maxi = 0;
+      while(high<n)
       {
         f[fruits[high]]++;
         while(f.size() > 2)
         {
             f[fruits[low]]--;
-            if(f[fruits[low]] == 0)
-            {
-            f.erase(fruits[low]);
-            }
+            if(f[fruits[low]] == 0) f.erase(fruits[low]);
             low++;
         }
-        maxlen = max(maxlen,high - low + 1);
+        maxi = max(maxi,high-low+1);
+        high++;
       }
-      return maxlen;
+     return maxi;
     }
 };
