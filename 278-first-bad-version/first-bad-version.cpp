@@ -1,25 +1,23 @@
-// The API isBadVersion is defined for you.
-// bool isBadVersion(int version);
-
 class Solution {
 public:
     int firstBadVersion(int n) {
-       int low = 1;
-       int high = n;
-       int ans = 0;
-       while(low<=high)
-       {
-        int mid = low + (high - low)/2;
-         bool x = isBadVersion(mid);
-        if(x == true)
+        int low = 1;
+        int high = n;
+
+        while(low < high)
         {
-            ans = mid;
-           high = mid -1;
+            int mid = low + (high-low)/2;
+
+            if(isBadVersion(mid))
+            {
+                high = mid;
+            }
+            else
+            {
+                low = mid+1;
+            }
         }
-        else{
-            low = mid+1;
-        }
-       }
-       return ans;
+
+        return low;
     }
 };
