@@ -6,26 +6,21 @@ public:
         if(k <= 1) return 0;
 
         int n = nums.size();
+       int low = 0;
+       int high = 0;
+               int prod = 1;
 
-        for(int i = 0; i < n; i++)
+       while(high<n)
+       {
+                prod*= nums[high];
+        while(prod>=k)
         {
-            long long prod = 1;
-
-            for(int j = i; j < n; j++)
-            {
-                prod *= nums[j];
-
-                if(prod < k)
-                {
-                    count++;
-                }
-                else
-                {
-                    break;
-                }
-            }
+            prod/=nums[low];
+            low++;
         }
-
+        count += high-low+1;
+        high++;
+       }
         return count;
     }
 };
